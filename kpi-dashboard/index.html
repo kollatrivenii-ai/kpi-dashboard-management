@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>KPI Dashboard Management</title>
+<meta name="claude:search" content="A simple KPI dashboard where you add, edit and delete key performance indicators with targets and actual values. It shows summary cards, a target versus actual bar chart, trend sparklines and a filterable table with on track, at risk and off track status. Similar to a business scorecard or performance tracker.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><h1>KPI Dashboard</h1><div class="sub">Track targets vs actual performance</div></div>
+  <div style="display:flex;gap:8px"><button class="ghost" id="theme">Theme</button><button id="addBtn">+ Add KPI</button></div>
+</header>
+
+<div class="grid cards" id="cards"></div>
+
+<div class="card" id="formcard">
+  <h2 id="formTitle">Add KPI</h2>
+  <form id="form">
+    <div><label>Name</label><input id="f_name" required maxlength="50"></div>
+    <div><label>Category</label><input id="f_cat" required maxlength="30" placeholder="Sales, HR, Finance..."></div>
+    <div><label>Unit</label><input id="f_unit" maxlength="8" placeholder="%, $, hrs"></div>
+    <div><label>Target</label><input id="f_target" type="number" step="any" required></div>
+    <div><label>Actual</label><input id="f_actual" type="number" step="any" required></div>
+    <div><label>Trend (comma-separated past values)</label><input id="f_hist" placeholder="40,52,61,70"></div>
+    <div class="chk"><input type="checkbox" id="f_low"><label style="margin:0">Lower is better</label></div>
+    <div style="display:flex;gap:8px"><button type="submit">Save</button><button type="button" class="ghost" id="cancel">Cancel</button></div>
+  </form>
+</div>
+
+<div class="row">
+  <div class="card"><h2>Target vs Actual (% of target)</h2><div class="scroll"><div id="chart"></div></div></div>
+  <div class="card"><h2>Status breakdown</h2><div id="donut"></div></div>
+</div>
+
+<div class="card">
+  <div class="tools">
+    <input id="q" placeholder="Search KPIs...">
+    <select id="catFilter"></select>
+    <select id="statusFilter"><option value="">All statuses</option><option value="good">On track</option><option value="warn">At risk</option><option value="bad">Off track</option></select>
+    <button class="ghost" id="reset">Reset sample data</button>
+  </div>
+  <div class="scroll"><table>
+    <thead><tr><th>KPI</th><th>Category</th><th>Actual</th><th>Target</th><th>Progress</th><th>Trend</th><th>Status</th><th></th></tr></thead>
+    <tbody id="tbody"></tbody>
+  </table></div>
+</div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
